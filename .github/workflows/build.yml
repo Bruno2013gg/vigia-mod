@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip vigia-mod.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.5
+      - run: cd vigia-mod && gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vigia-mod
+          path: |
+            vigia-mod/build/libs/*.jar
+            !vigia-mod/build/libs/*-sources.jar
